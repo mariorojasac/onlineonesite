@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://onlineonesite.netlify.app/sitemap.xml
+Sitemap: https://SITE_URL/sitemap.xml

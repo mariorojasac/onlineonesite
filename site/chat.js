@@ -92,12 +92,16 @@
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.text) {
         reply = data.text;
-        if (data.lead && !leadSent && window.onlineOne) {
+        if (data.lead && !leadSent) {
+          // Only confirm the hand-off once the lead email actually went out.
           const transcript = history.map((m) => `${m.role === "user" ? "Visitor" : "Bot"}: ${m.content}`).join("\n");
-          window.onlineOne.sendLead(data.lead, transcript).then(
-            () => { leadSent = true; save(); },
-            () => {}
-          );
+          try {
+            if (!window.onlineOne) throw new Error("lead sender missing");
+            await window.onlineOne.sendLead(data.lead, transcript);
+            leadSent = true;
+          } catch {
+            reply = data.failText || `Sorry, we couldn't send your details just now. Please call or text us at ${PHONE_TEXT}.`;
+          }
         }
       } else if (res.status === 429) {
         reply = data.error || `You're sending messages quickly. Please wait a minute, or call us at ${PHONE_TEXT}.`;

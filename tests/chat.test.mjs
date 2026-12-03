@@ -77,6 +77,7 @@ test("reply returns a lead when save_lead is called", async () => {
   const r = await reply(c, [{ role: "user", content: "I'm Ana, 317-555-0100" }]);
   assert.equal(r.lead.name, "Ana Lopez");
   assert.match(r.text, /Thanks, Ana/);
+  assert.match(r.failText, /couldn't send/);
 });
 
 test("reply ignores a lead with no contact info, and handles refusals", async () => {

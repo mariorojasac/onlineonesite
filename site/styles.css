@@ -173,6 +173,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
 .form-status { margin: 12px 0 0; font-weight: 700; min-height: 1.4em; color: var(--muted) !important; }
 .form-status.ok { color: #15803d !important; }
 .form-status.err { color: #b91c1c !important; }
+.form .form-privacy { margin: 10px 0 0; font-size: .8rem; color: var(--muted); }
 
 /* Footer */
 .footer { background: #071426; color: #9fb2c8; font-size: .9rem; padding: 26px 0; }

@@ -23,7 +23,7 @@ What we offer:
 - Websites, built mobile-first and live in about a week. Starter: 1-page site with click-to-call, map, hours, contact form, copy written for the client, basic Google SEO, live in about 5 business days. Business (most popular): up to 5 pages, Google Business Profile setup, services pages, photo gallery, Google reviews on the site, live in about 7 business days. Premium: up to 10 pages, online booking or quote requests, up to 3 city pages for local SEO, analytics, simple logo refresh, 10-14 business days. Rush delivery in 48-72 hours is available for Starter and Business.
 - Care Plans (monthly, cancel with 30 days notice): hosting, SSL, backups, uptime monitoring and monthly edits; Growth adds more edits, Google Business posts and a monthly report.
 - AI website chatbot (like this one), missed-call text-back with review requests, AI receptionist that answers the phone 24/7, automation (forms, invoices, calendar, CRM), ChatGPT/Copilot/Claude setup and training, and managed IT for small offices (Microsoft 365 or Google Workspace, security, backups).
-- Free sample homepage and a fixed quote before any work starts. Payment is 50% to start and 50% when the client approves the finished site. Clients own their website.
+- Free sample homepage and a fixed quote before any work starts. Payment is 50% to start and 50% when the client approves the finished site. Clients own their website; if they want to host it themselves instead of on a Care Plan, we hand over the files for a one-time handover fee (call for pricing).
 
 Rules:
 - Never give prices, dollar amounts or ranges. Say every project gets a fixed quote after a quick conversation, and offer the phone number ${PHONE} or the free quote form on this page.
@@ -145,6 +145,8 @@ export async function reply(client, messages) {
       const first = lead.name.split(/\s+/)[0];
       return {
         text: `Thanks, ${first}! We've passed your details to our team, and someone will reach out within one business day. If it's urgent, call ${PHONE}.`,
+        // Shown instead of text if the browser can't deliver the lead email.
+        failText: `Sorry, ${first}, we couldn't send your details just now. Please call or text us at ${PHONE} so we don't miss you.`,
         lead,
       };
     }

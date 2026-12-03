@@ -57,6 +57,7 @@ if (PHONE) {
     a.href = "tel:+1" + PHONE;
     a.hidden = false;
   });
+  document.querySelectorAll(".js-sms").forEach((a) => (a.href = "sms:+1" + PHONE));
   document.querySelectorAll(".js-call-line").forEach((el) => (el.hidden = false));
 }
 

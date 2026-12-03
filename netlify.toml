@@ -1,9 +1,10 @@
-# Static site in site/ (no build step) plus one Netlify Function for the AI
-# chat in netlify/functions/. Netlify installs package.json dependencies
-# for the function automatically.
+# Static site in site/ plus one Netlify Function for the AI chat in
+# netlify/functions/. The build only copies site/ to dist/ and fills in the
+# site URL (see scripts/build.mjs). Netlify installs package.json
+# dependencies for the function automatically.
 [build]
-  publish = "site"
-  command = "echo 'Static site, nothing to build'"
+  publish = "dist"
+  command = "node scripts/build.mjs"
 
 [functions]
   directory = "netlify/functions"
