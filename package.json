@@ -1,0 +1,13 @@
+{
+  "name": "onlineonesite",
+  "private": true,
+  "type": "module",
+  "description": "Online One Consulting website. Static site in site/, chat API in netlify/functions/.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.16.0"
+  }
+}
