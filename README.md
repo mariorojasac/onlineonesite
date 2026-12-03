@@ -22,7 +22,7 @@ It is plain HTML, CSS and JavaScript. The only build step copies `site/` to `dis
 The chat needs one environment variable in Netlify (Project configuration > Environment variables):
 
 - `ANTHROPIC_API_KEY`: an API key from console.anthropic.com. Scope it to Functions. Never put it in any file in `site/`.
-- `CHAT_MODEL` (optional): defaults to `claude-opus-5-5`. Set `claude-haiku-5-5` to cut chat cost sharply.
+- `CHAT_MODEL` (optional): defaults to `claude-haiku-5-5` (low cost, fast). Set `claude-opus-5-5` for smarter but slower and pricier answers.
 
 Also set a monthly spend limit in the Anthropic Console. Without the key, the chat politely tells visitors to call.
 Leads the bot collects are emailed through the same EmailJS template as the contact form.

@@ -63,9 +63,9 @@ test("reply sends model, system prompt, tool and fallback", async () => {
   const r = await reply(c, [{ role: "user", content: "hi" }]);
   assert.equal(r.text, "We can help.");
   const p = c.calls[0];
-  assert.equal(p.model, "claude-opus-5-5");
+  assert.equal(p.model, "claude-haiku-5-5");
   assert.equal(p.tools[0].name, "save_lead");
-  assert.equal(p.fallbacks, "default");
+  assert.equal(p.fallbacks, undefined); // not offered on Haiku
   assert.match(p.system, /Never give prices/);
 });
 

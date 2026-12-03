@@ -3,7 +3,7 @@
 // environment variable set in Netlify. It never reaches the browser.
 import Anthropic from "@anthropic-ai/sdk";
 
-const MODEL = process.env.CHAT_MODEL || "claude-opus-5-5";
+const MODEL = process.env.CHAT_MODEL || "claude-haiku-5-5";
 const PHONE = "(317) 809-7843";
 
 // Request limits. These cap cost per message no matter what a visitor sends.
