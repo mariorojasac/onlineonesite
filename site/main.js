@@ -6,7 +6,7 @@ const PHONE = "3178097843";
 // These IDs are public by design (EmailJS "public key"). Lock them down in
 // the EmailJS dashboard: Account > Security > allow only this site's domain.
 const EMAILJS = {
-  serviceId: "service_m90ndxc",
+  serviceId: "service_j9lbx7z",
   templateId: "template_cc5aygd",
   publicKey: "7LwL2asTqRaOmps-9",
 };
