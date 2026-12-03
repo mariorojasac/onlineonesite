@@ -10,18 +10,33 @@ It is plain HTML, CSS and JavaScript with no build step, so there is nothing to 
 |---|---|
 | `site/index.html` | All page content: headline, pricing, AI services, FAQ, contact form |
 | `site/styles.css` | Styles (colors are at the top under `:root`) |
-| `site/main.js` | Phone number setting, contact form (EmailJS) |
-| `netlify.toml` | Tells Netlify to publish `site/` with no build |
+| `site/main.js` | Phone number setting, contact form (EmailJS REST API, spam checks) |
+| `site/chat.js` | AI chat widget (talks to `/api/chat`) |
+| `netlify/functions/chat.mjs` | AI chat backend: Claude API call, system prompt, lead capture, rate limits |
+| `netlify.toml` | Publishes `site/`, sets security headers (CSP, HSTS, etc.) |
+| `tests/` | Tests for the chat function (`npm test`) |
+
+## AI chat setup
+
+The chat needs one environment variable in Netlify (Project configuration > Environment variables):
+
+- `ANTHROPIC_API_KEY`: an API key from console.anthropic.com. Scope it to Functions. Never put it in any file in `site/`.
+- `CHAT_MODEL` (optional): defaults to `claude-opus-5-5`. Set `claude-haiku-5-5` to cut chat cost sharply.
+
+Also set a monthly spend limit in the Anthropic Console. Without the key, the chat politely tells visitors to call.
+Leads the bot collects are emailed through the same EmailJS template as the contact form.
 
 ## Common edits
 
 - **Show the Call buttons:** set `PHONE` at the top of `site/main.js` (digits only).
 - **Change packages:** edit the `#pricing` section in `site/index.html`. Prices are not shown on purpose; visitors call or request a quote.
 - **Change the phone number:** update `PHONE` in `site/main.js` and the `tel:` links and `telephone` in `site/index.html`.
-- **Custom domain:** after connecting it in Netlify, replace `onlineonesite.netlify.app` in `site/robots.txt` and `site/sitemap.xml`.
+- **Custom domain:** after connecting it in Netlify, replace `onlineonesite.netlify.app` everywhere in `site/` (canonical, Open Graph, JSON-LD, `robots.txt`, `sitemap.xml`).
+- **Chat answers:** edit `SYSTEM_PROMPT` in `netlify/functions/chat.mjs` when services change.
 
 ## Preview locally
 
 ```sh
-npx serve site
+npx serve site          # static preview; the chat shows "offline"
+npx netlify-cli dev     # full preview including the chat (needs ANTHROPIC_API_KEY)
 ```
