@@ -183,6 +183,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
 
 /* AI chat widget */
 .svc .js-try-chat { margin-top: 4px; }
+.svc-note { margin-top: 28px; }
 .chat-launcher {
   position: fixed; right: 20px; bottom: 20px; z-index: 70;
   display: inline-flex; align-items: center; gap: 8px;

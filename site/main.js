@@ -98,10 +98,13 @@ form.addEventListener("submit", async (e) => {
 
   // The EmailJS template reads from_name, from_email and message, so the
   // extra fields are folded into message.
+  // Other pages (like /services) reuse this form and set data-source and
+  // data-business-label so the email says where the lead came from.
   const message = [
-    `Business: ${data.business}`,
+    ...(form.dataset.source ? [`Source: ${form.dataset.source}`] : []),
+    `${form.dataset.businessLabel || "Business"}: ${data.business}`,
     `Phone: ${data.phone || "-"}`,
-    `Current website: ${data.website || "-"}`,
+    ...(data.website !== undefined ? [`Current website: ${data.website || "-"}`] : []),
     `Interested in: ${data.interest}`,
     "",
     data.notes || "",
