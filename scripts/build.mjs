@@ -4,6 +4,7 @@
 // Source files use the placeholder https://SITE_URL.
 import { cpSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { downloadStockPhotos } from "./stock-photos.mjs";
 
 const url = (process.env.SITE_URL || process.env.URL || "http://localhost:8888").replace(/\/+$/, "");
 const out = "dist";
@@ -25,4 +26,5 @@ const walk = (dir) => {
   }
 };
 walk(out);
+if (!process.env.SKIP_STOCK_PHOTOS) await downloadStockPhotos(join(out, "services", "img"));
 console.log(`Built ${out}/ with site URL ${url} (${count} files updated)`);

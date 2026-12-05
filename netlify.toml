@@ -48,3 +48,13 @@
   for = "/*.svg"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# /services is an unlisted handyman page: only reachable by typing the URL.
+# It's left out of the sitemap and every link, and this header (plus the
+# page's noindex meta tag) keeps search engines from listing it. It is
+# deliberately NOT in robots.txt, since that file is public and would
+# advertise the URL (and would stop crawlers from seeing the noindex).
+[[headers]]
+  for = "/services*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
