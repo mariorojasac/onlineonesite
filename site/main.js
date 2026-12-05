@@ -50,6 +50,14 @@ window.onlineOne = {
   },
 };
 
+// Hide any photo that failed to load (e.g. a stock photo the build
+// couldn't download) instead of showing a broken image.
+document.querySelectorAll("img[data-hide-broken]").forEach((img) => {
+  const hide = () => (img.closest("[data-photo]") || img).remove();
+  if (img.complete && !img.naturalWidth) hide();
+  else img.addEventListener("error", hide);
+});
+
 document.getElementById("year").textContent = new Date().getFullYear();
 
 if (PHONE) {
